@@ -1,0 +1,842 @@
+@custom-variant dark (&:is(.dark *));
+
+/* ===================================
+   RIZQ AI DESIGN SYSTEM
+   Complete Design Tokens & Variables
+   =================================== */
+
+:root {
+  /* ===== Font System ===== */
+  --font-size: 16px;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ===== Typography Scale ===== */
+  --text-display: 3.5rem;     /* 56px - Hero headings */
+  --text-h1: 2.5rem;          /* 40px */
+  --text-h2: 2rem;            /* 32px */
+  --text-h3: 1.75rem;         /* 28px */
+  --text-h4: 1.5rem;          /* 24px */
+  --text-h5: 1.25rem;         /* 20px */
+  --text-h6: 1.125rem;        /* 18px */
+  --text-body: 1rem;          /* 16px */
+  --text-subtitle: 0.875rem;  /* 14px */
+  --text-caption: 0.75rem;    /* 12px */
+  --text-button: 0.875rem;    /* 14px */
+  --text-label: 0.875rem;     /* 14px */
+
+  /* ===== Spacing Scale ===== */
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-10: 2.5rem;   /* 40px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-20: 5rem;     /* 80px */
+  --spacing-24: 6rem;     /* 96px */
+
+  /* ===== Border Radius Tokens ===== */
+  --radius-xs: 0.25rem;   /* 4px */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-xl: 1.5rem;    /* 24px */
+  --radius-2xl: 2rem;     /* 32px */
+  --radius-full: 9999px;  /* Fully rounded */
+  --radius: var(--radius-md);
+
+  /* ===== Shadow Tokens ===== */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* ===== Icon Sizes ===== */
+  --icon-xs: 1rem;      /* 16px */
+  --icon-sm: 1.25rem;   /* 20px */
+  --icon-md: 1.5rem;    /* 24px */
+  --icon-lg: 2rem;      /* 32px */
+  --icon-xl: 2.5rem;    /* 40px */
+
+  /* ===== Breakpoints (for reference) ===== */
+  --breakpoint-mobile: 360px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1440px;
+
+  /* ===== Z-Index Tokens (Global Layering System) ===== */
+  --z-base: 1;
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-fixed: 500;
+  --z-filter-drawer: 900;
+  --z-navbar: 1000;
+  --z-search-overlay: 1001;
+  --z-modal: 1100;
+  --z-toast: 1200;
+  --z-tooltip: 1300;
+
+  /* ===== Recipe Page Specific Tokens ===== */
+  /* Background Colors */
+  --bg: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --bg-card: #FFFFFF;
+  
+  /* Search & Input Colors */
+  --search-bg: #FFFFFF;
+  --search-border: #E2E8F0;
+  --search-placeholder: #94A3B8;
+  
+  /* Card Colors */
+  --recipe-card-bg: #FFFFFF;
+  --recipe-card-hover: #F8FAFC;
+  
+  /* Muted Colors */
+  --color-muted-text: #6B7280;
+  
+  /* Accent Colors for Recipe UI */
+  --accent-green: #16A34A;
+  --accent-orange: #FFA726;
+  
+  /* Text Colors */
+  --text-primary-recipe: #0F1724;
+  --text-secondary-recipe: #6B7280;
+
+  /* ===== Blog Page Specific Tokens ===== */
+  /* Background Colors */
+  --blog-bg-light: #FFFFFF;
+  --blog-bg-dark: #0B1220;
+  --blog-card-light: #FFFFFF;
+  --blog-card-dark: #111827;
+  --blog-surface-light: #F3F4F6;
+  --blog-surface-dark: #0F1724;
+  
+  /* Text Colors */
+  --text-light: #0F172A;
+  --text-dark: #F9FAFB;
+  --muted-light: #6B7280;
+  --muted-dark: #94A3B8;
+  
+  /* Blog-specific */
+  --blog-bg: var(--blog-bg-light);
+  --blog-card: var(--blog-card-light);
+  --blog-surface: var(--blog-surface-light);
+  --blog-text: var(--text-light);
+  --blog-muted: var(--muted-light);
+}
+
+.dark {
+  /* ===== Dark Theme Colors ===== */
+  --background: #1A1F1E;
+  --foreground: #E8F5E9;
+  --surface: #242B2A;
+  --card: #242B2A;
+  --card-foreground: #E8F5E9;
+  --popover: #242B2A;
+  --popover-foreground: #E8F5E9;
+  
+  /* Background Tokens */
+  --background-primary: #000000;
+  --background-secondary: #1A1A1A;
+  
+  /* Text Color Tokens - Theme Adaptive */
+  --text-primary: rgba(255, 255, 255, 0.9);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-accent: #8AB4F8;
+  --text-disabled: rgba(255, 255, 255, 0.3);
+  --text-muted: #7A8C82;
+  
+  /* ===== Recipe Page Specific Tokens (Dark) ===== */
+  --bg: #0B1220;
+  --bg-surface: #0F1724;
+  --bg-card: #111827;
+  
+  /* Search & Input Colors */
+  --search-bg: #0F1724;
+  --search-border: #1F2937;
+  --search-placeholder: #94A3B8;
+  
+  /* Card Colors */
+  --recipe-card-bg: #111827;
+  --recipe-card-hover: #1F2937;
+  
+  /* Muted Colors */
+  --color-muted-text: #9CA3AF;
+  
+  /* Text Colors */
+  --text-primary-recipe: #F9FAFB;
+  --text-secondary-recipe: #9CA3AF;
+  
+  /* Primary - Green (brighter for dark mode) */
+  --primary: #66BB6A;
+  --primary-foreground: #1A1F1E;
+  --primary-hover: #81C784;
+  --primary-pressed: #4CAF50;
+  --primary-light: #2C3E2D;
+  --primary-dark: #43A047;
+
+  /* Secondary - Orange (brighter for dark mode) */
+  --secondary: #FFB74D;
+  --secondary-foreground: #1A1F1E;
+  --secondary-hover: #FFCA28;
+  --secondary-pressed: #FFA726;
+  --secondary-light: #3E3120;
+  --secondary-dark: #FB8C00;
+
+  /* Accent */
+  --accent: #3D4A45;
+  --accent-foreground: #E8F5E9;
+  --accent-hover: #4A5850;
+  --accent-pressed: #364842;
+
+  /* Muted/Neutral */
+  --muted: #2C3432;
+  --muted-foreground: #A5B9AF;
+  --muted-hover: #384440;
+
+  /* Destructive/Error */
+  --destructive: #EF5350;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #F44336;
+  --destructive-pressed: #E53935;
+  --destructive-light: #3D2B2A;
+
+  /* Success */
+  --success: #66BB6A;
+  --success-foreground: #1A1F1E;
+  --success-light: #2C3E2D;
+
+  /* Warning */
+  --warning: #FFB74D;
+  --warning-foreground: #1A1F1E;
+  --warning-light: #3E3120;
+
+  /* Info */
+  --info: #42A5F5;
+  --info-foreground: #1A1F1E;
+  --info-light: #1F2E3A;
+
+  /* Border & Dividers */
+  --border: rgba(102, 187, 106, 0.2);
+  --border-strong: rgba(102, 187, 106, 0.4);
+  --border-hover: rgba(102, 187, 106, 0.3);
+  --divider: rgba(232, 245, 233, 0.1);
+
+  /* Input & Form */
+  --input: transparent;
+  --input-background: #2C3432;
+  --input-border: #3D4A45;
+  --input-focus: #66BB6A;
+  --input-disabled: #242B2A;
+
+  /* Switch & Toggle */
+  --switch-background: #3D4A45;
+  --switch-active: #66BB6A;
+
+  /* Ring/Focus */
+  --ring: #66BB6A;
+  --ring-offset: #1A1F1E;
+
+  /* Chart Colors */
+  --chart-1: #66BB6A;
+  --chart-2: #FFB74D;
+  --chart-3: #81C784;
+  --chart-4: #FFD54F;
+  --chart-5: #A5D6A7;
+
+  /* Sidebar */
+  --sidebar: #242B2A;
+  --sidebar-foreground: #E8F5E9;
+  --sidebar-primary: #66BB6A;
+  --sidebar-primary-foreground: #1A1F1E;
+  --sidebar-accent: #2C3432;
+  --sidebar-accent-foreground: #E8F5E9;
+  --sidebar-border: rgba(102, 187, 106, 0.2);
+  --sidebar-ring: #66BB6A;
+
+  /* Overlays */
+  --overlay: rgba(0, 0, 0, 0.7);
+  --overlay-light: rgba(0, 0, 0, 0.5);
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+  --gradient-secondary: linear-gradient(135deg, #FFB74D 0%, #FFCA28 100%);
+  --gradient-accent: linear-gradient(135deg, #3D4A45 0%, #4A5850 100%);
+
+  /* Shadow adjustments for dark mode */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* ===================================
+   TAILWIND THEME INTEGRATION
+   =================================== */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-pressed: var(--secondary-pressed);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Theme-Adaptive Text Colors */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-accent: var(--text-accent);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-muted: var(--text-muted);
+  
+  /* Theme-Adaptive Background Colors */
+  --color-background-primary: var(--background-primary);
+  --color-background-secondary: var(--background-secondary);
+}
+
+/* ===================================
+   BASE STYLES & RESETS
+   =================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Typography elements with adaptive colors */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
+  }
+  
+  p {
+    @apply text-foreground;
+  }
+  
+  a {
+    @apply text-foreground transition-colors hover:text-primary;
+  }
+  
+  label {
+    @apply text-foreground;
+  }
+  
+  /* Form elements */
+  input, textarea, select {
+    @apply text-foreground bg-input-background;
+  }
+  
+  /* Ensure proper contrast on cards */
+  .bg-card {
+    @apply text-card-foreground;
+  }
+  
+  .bg-popover {
+    @apply text-popover-foreground;
+  }
+  
+  /* Dark mode adaptation for bg-white elements */
+  .bg-white {
+    color: #2D3436;
+  }
+  
+  .dark .bg-white {
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+  
+  /* Ensure text-white adapts in different contexts */
+  .text-white {
+    color: #ffffff;
+  }
+  
+  /* Floating cards and panels with enhanced shadows in dark mode */
+  .dark .shadow-sm,
+  .dark .shadow-md,
+  .dark .shadow-lg,
+  .dark .shadow-xl,
+  .dark .shadow-2xl {
+    box-shadow: 0 0 0 1px rgba(102, 187, 106, 0.1);
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--primary-light);
+    color: var(--foreground);
+  }
+
+  .dark ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+  }
+}
+
+/* ===================================
+   TYPOGRAPHY SYSTEM
+   =================================== */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: var(--text-h1);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: var(--text-h2);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: var(--text-h3);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-size: var(--text-h4);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    h5 {
+      font-size: var(--text-h5);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h6 {
+      font-size: var(--text-h6);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+    }
+
+    label {
+      font-size: var(--text-label);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-button);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input, textarea {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    small {
+      font-size: var(--text-caption);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+/* ===================================
+   CUSTOM ANIMATIONS
+   =================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height, auto);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height, auto);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* Animation classes */
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 0.5s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    var(--muted-hover) 50%,
+    var(--muted) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-secondary {
+  background: var(--gradient-secondary);
+}
+
+.bg-gradient-accent {
+  background: var(--gradient-accent);
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(36, 43, 42, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(102, 187, 106, 0.1);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Focus ring */
+.focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* ===================================
+   THEME-ADAPTIVE TEXT COLOR UTILITIES
+   =================================== */
+
+/* Primary text - for headings and important content */
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+/* Secondary text - for descriptions and less prominent content */
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+/* Accent text - for links and interactive elements */
+.text-theme-accent {
+  color: var(--text-accent);
+}
+
+/* Disabled text - for disabled states */
+.text-theme-disabled {
+  color: var(--text-disabled);
+}
+
+/* Muted text - for subtle content */
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+/* Theme-adaptive backgrounds */
+.bg-theme-primary {
+  background-color: var(--background-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--background-secondary);
+}
+
+/* Blog-specific styles */
+.highlight-box {
+  padding: 1.5rem;
+  margin: 2rem 0;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(102, 187, 106, 0.05) 100%);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+}
+
+.dark .highlight-box {
+  background: linear-gradient(135deg, rgba(102, 187, 106, 0.15) 0%, rgba(129, 199, 132, 0.08) 100%);
+}
+
+.highlight-box h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
